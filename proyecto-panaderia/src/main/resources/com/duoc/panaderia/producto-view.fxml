@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox alignment="CENTER" spacing="15.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.duoc.panaderia.controller.ProductoController">
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+    </padding>
+    <children>
+        <!-- FORMULARIO CREAR / ACTUALIZAR -->
+        <GridPane hgap="10.0" vgap="10.0">
+            <columnConstraints>
+                <ColumnConstraints prefWidth="110.0" />
+                <ColumnConstraints prefWidth="200.0" />
+                <ColumnConstraints prefWidth="110.0" />
+                <ColumnConstraints prefWidth="180.0" />
+            </columnConstraints>
+            <children>
+                <Label text="ID:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                <TextField fx:id="txtId" editable="false" promptText="Automático" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                <Label text="Tipo de producto:" GridPane.columnIndex="2" GridPane.rowIndex="0" />
+                <ComboBox fx:id="cmbTipoProducto" prefWidth="180.0" promptText="Selecciona tipo" GridPane.columnIndex="3" GridPane.rowIndex="0" />
+
+                <Label text="Descripción:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                <TextField fx:id="txtDescripcion" promptText="Ej: Marraqueta tradicional" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+
+                <Label text="Stock:" GridPane.columnIndex="2" GridPane.rowIndex="1" />
+                <TextField fx:id="txtStock" promptText="Entero mayor o igual a 0" GridPane.columnIndex="3" GridPane.rowIndex="1" />
+
+                <Label text="Precio:" GridPane.columnIndex="0" GridPane.rowIndex="2" />
+                <TextField fx:id="txtPrecio" promptText="Ej: 1250.5" GridPane.columnIndex="1" GridPane.rowIndex="2" />
+
+                <CheckBox fx:id="chkVegano" text="¿Es vegano?" GridPane.columnIndex="2" GridPane.columnSpan="2" GridPane.rowIndex="2" />
+
+                <!-- Campos propios de Pan (visibles solo si el tipo es Pan) -->
+                <HBox fx:id="boxPan" alignment="CENTER_LEFT" spacing="10.0" managed="false" visible="false" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="3">
+                    <children>
+                        <Label prefWidth="110.0" text="Tipo de pan:" />
+                        <ComboBox fx:id="cmbTipoPan" prefWidth="200.0" promptText="Selecciona tipo de pan" />
+                        <CheckBox fx:id="chkIntegral" text="¿Es integral?" />
+                    </children>
+                </HBox>
+
+                <!-- Campos propios de Pastel (visibles solo si el tipo es Pastel) -->
+                <HBox fx:id="boxPastel" alignment="CENTER_LEFT" spacing="10.0" managed="false" visible="false" GridPane.columnIndex="0" GridPane.columnSpan="4" GridPane.rowIndex="4">
+                    <children>
+                        <Label prefWidth="110.0" text="Sabor:" />
+                        <ComboBox fx:id="cmbSabor" prefWidth="200.0" promptText="Selecciona sabor" />
+                        <CheckBox fx:id="chkRelleno" text="¿Lleva relleno?" />
+                    </children>
+                </HBox>
+            </children>
+        </GridPane>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <HBox alignment="CENTER_RIGHT" spacing="10.0">
+            <children>
+                <Label fx:id="lblModo" style="-fx-font-weight: bold;" text="Modo: Nuevo Producto" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLimpiar" onAction="#limpiarFormulario" text="Limpiar / Nuevo" />
+                <Button fx:id="btnGuardar" onAction="#guardarProducto" style="-fx-base: #2b579a; -fx-text-fill: white;" text="Guardar Producto" />
+                <Button disable="true" fx:id="btnActualizar" onAction="#actualizarProducto" style="-fx-base: #e68a00; -fx-text-fill: white;" text="Actualizar Producto" />
+                <Button disable="true" fx:id="btnEliminar" onAction="#eliminarProducto" style="-fx-base: red; -fx-text-fill: white;" text="Eliminar Producto" />
+            </children>
+        </HBox>
+
+        <!-- BÚSQUEDA POR ID / LISTAR -->
+        <HBox alignment="CENTER_LEFT" spacing="10.0">
+            <children>
+                <Label text="Buscar por ID:" />
+                <TextField fx:id="txtBuscarId" prefWidth="100.0" />
+                <Button fx:id="btnBuscar" onAction="#buscarProducto" text="Buscar" />
+                <Button fx:id="btnListar" onAction="#listarProductos" text="Listar todos" />
+            </children>
+        </HBox>
+
+        <!-- TABLA DE PRODUCTOS (superclase Producto: muestra Pan y Pastel) -->
+        <TableView fx:id="tableProductos" prefHeight="330.0" prefWidth="760.0">
+            <columns>
+                <TableColumn fx:id="colId" prefWidth="50.0" text="ID" />
+                <TableColumn fx:id="colDescripcion" prefWidth="190.0" text="Descripción" />
+                <TableColumn fx:id="colTipo" prefWidth="170.0" text="Tipo / Detalle" />
+                <TableColumn fx:id="colVegano" prefWidth="70.0" text="Vegano" />
+                <TableColumn fx:id="colStock" prefWidth="60.0" text="Stock" />
+                <TableColumn fx:id="colPrecio" prefWidth="90.0" text="Precio" />
+                <TableColumn fx:id="colNivelStock" prefWidth="110.0" text="Nivel de Stock" />
+            </columns>
+        </TableView>
+    </children>
+</VBox>
